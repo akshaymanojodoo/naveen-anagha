@@ -20,7 +20,7 @@ window.SITE = {
   ],
   // Instagram posts shown as official embeds (public posts only)
   
-  from: "Akshay, Ajay & Nikitha",
+  from: "Ajay, Akshay & Nikitha",
   letter: {
     to: "Dear Naveen & Anagha,",
     body: [
