@@ -60,34 +60,80 @@ footer{text-align:center;padding:40px 20px 50px;font-size:.9rem;color:var(--soft
 .heart{position:fixed;bottom:-30px;pointer-events:none;z-index:5;animation:float linear forwards}
 @keyframes float{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.hero .from{margin:1.4rem 0 0;font-size:.85rem;letter-spacing:.08em;color:#f0e2cc;opacity:.9}
+.hero .from{margin:1.4rem 0 0;line-height:1.7;font-size:.85rem;letter-spacing:.08em;color:#f0e2cc;opacity:.9}
 .reelbox{max-width:420px;margin:0 auto;padding:0 12px}.reelbox iframe{width:100%;height:min(760px,150vw);border:0;border-radius:14px;background:#fff;box-shadow:0 10px 40px rgba(60,30,10,.18)}
 #mus{position:fixed;right:16px;bottom:16px;z-index:50;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:rgba(30,18,10,.85);color:#f0c98a;font-size:1.4rem;cursor:pointer}#mus.on{animation:pulse 1.6s infinite}#mus[hidden]{display:none}
 @keyframes pulse{50%{box-shadow:0 0 0 10px rgba(240,201,138,.2)}}
 html,body{overflow-x:hidden}
 body.locked{overflow:hidden;height:100svh}body.locked>*:not(.hero):not(#mus):not(audio):not(script){display:none!important}
-body.entered>*:not(.hero):not(#mus):not(audio):not(script):not(footer){animation:rise .9s ease both}@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .hero .btn{cursor:pointer}
 @media(max-width:480px){.hero .eyebrow{letter-spacing:.18em;font-size:.7rem}.hero h1{font-size:clamp(2.3rem,12vw,3rem)}}
 @media(min-width:900px){.hero img{object-position:center 32%}}
-</style></head><body class="locked">
+
+/* ===== Premium layer ===== */
+:root{--gold2:#e9c27d;--deep:#1f130c}
+body{background:radial-gradient(1200px 600px at 10% -5%,#fff7ea 0,transparent 60%),radial-gradient(900px 500px at 100% 40%,#f8e6dc 0,transparent 55%),var(--cream)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--gold),var(--gold2),var(--rose));z-index:60}
+.hero h1 span,.hero h1 em{display:inline-block}
+.hero h1 em{background:linear-gradient(110deg,#c99345 20%,#fff3d1 45%,#c99345 70%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 4s linear infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.hero>div>*{opacity:0;transform:translateY(26px);animation:hin 1.2s cubic-bezier(.2,.7,.2,1) forwards}
+.hero>div>*:nth-child(1){animation-delay:.3s}.hero>div>*:nth-child(2){animation-delay:.6s}.hero>div>*:nth-child(3){animation-delay:.95s}.hero>div>*:nth-child(4){animation-delay:1.25s}.hero>div>*:nth-child(5){animation-delay:1.6s}
+@keyframes hin{to{opacity:1;transform:none}}
+.hero .btn{position:relative;overflow:hidden;border-radius:999px;padding:1rem 2.6rem;border-color:rgba(240,201,138,.7);box-shadow:0 0 0 0 rgba(240,201,138,.5);animation:hin 1.2s 1.25s cubic-bezier(.2,.7,.2,1) forwards,glow 2.6s 2.6s infinite}
+.hero .btn::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:sweep 3.2s 2.4s infinite}
+@keyframes sweep{to{transform:translateX(120%)}}@keyframes glow{50%{box-shadow:0 0 0 14px rgba(240,201,138,0)}}
+.hero.leaving>div{transition:all .8s ease;opacity:0;transform:translateY(-30px) scale(.97)}.hero.leaving img{transition:transform 1s ease,filter 1s;transform:scale(1.18);filter:blur(3px) brightness(1.15)}
+.hero::before{content:"";position:absolute;inset:14px;border:1px solid rgba(240,201,138,.35);z-index:2;pointer-events:none}
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.rv.l{transform:translateX(-40px)}.rv.r{transform:translateX(40px)}.rv.l.in,.rv.r.in{transform:none}
+h2{background:linear-gradient(180deg,#3a2a20,#6b4a2c);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.01em}
+.rule{width:90px;height:auto;background:none;position:relative;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--gold);font-size:.7rem;line-height:1}
+.rule::before,.rule::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold))}.rule::after{background:linear-gradient(270deg,transparent,var(--gold))}.rule::before{} .rule:empty::after{}
+.rule i{font-style:normal}
+.one{background:linear-gradient(180deg,#d9a85a,#a86a2e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 12px 24px rgba(184,128,58,.25))}
+.stats>div{min-width:170px;padding:20px 26px;border:1px solid rgba(184,128,58,.3);border-radius:18px;background:rgba(255,255,255,.55);backdrop-filter:blur(8px);box-shadow:0 12px 30px rgba(120,80,30,.08)}
+.split .ph{transition:transform .2s}.split .ph img{border-radius:6px;transform:translateY(var(--py,0px)) scale(1.06);will-change:transform}.split .ph{overflow:hidden;border-radius:6px;box-shadow:0 30px 60px rgba(80,50,20,.28)}.split .ph::before{display:none}
+.story{border-left:0;position:relative}.story::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:rgba(184,128,58,.25)}.story::after{content:"";position:absolute;left:-.5px;top:0;width:2px;height:calc(var(--p,0)*100%);background:linear-gradient(var(--gold),var(--rose));box-shadow:0 0 12px rgba(196,106,90,.5)}
+.story div::before{left:-35px;box-shadow:0 0 0 5px rgba(184,128,58,.18);transition:.6s}.story div.in::before{background:var(--rose);box-shadow:0 0 0 7px rgba(196,106,90,.2)}
+.marq{overflow:hidden;white-space:nowrap;background:var(--deep);color:var(--gold2);padding:18px 0;max-width:none;font:italic 400 clamp(1.3rem,3vw,2rem) 'Cormorant Garamond',serif;letter-spacing:.04em;border-block:1px solid rgba(233,194,125,.3)}
+.marq div{display:inline-block;animation:mq 38s linear infinite}.marq span{margin:0 1.4rem;opacity:.9}.marq b{color:var(--rose);font-weight:400}@keyframes mq{to{transform:translateX(-50%)}}
+.quotes{position:relative;overflow:hidden;background:linear-gradient(135deg,#2a1a10,#4a2b1c 55%,#5b3022);color:#f6e3c7}
+.quotes::before{content:"“";position:absolute;left:5%;top:-.15em;font:400 22rem/1 'Cormorant Garamond',serif;color:rgba(233,194,125,.09)}
+.quotes::after{content:"";position:absolute;width:420px;height:420px;right:-120px;bottom:-160px;border-radius:50%;background:radial-gradient(circle,rgba(196,106,90,.35),transparent 70%);animation:drift 12s ease-in-out infinite alternate}@keyframes drift{to{transform:translate(-60px,-40px)}}
+.quotes>div{position:relative;z-index:2}.dots i{background:rgba(233,194,125,.35)}.dots i.on{background:var(--gold2);transform:scale(1.4)}
+.chap h3{background:linear-gradient(180deg,#3a2a20,#7a5230);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grid figure{border-radius:8px;box-shadow:0 14px 34px rgba(80,50,20,.18);transition:opacity .9s,transform .9s,box-shadow .4s}.grid figure:hover{box-shadow:0 24px 50px rgba(80,50,20,.3)}
+.grid figure::after{content:"♡";position:absolute;right:12px;bottom:10px;color:#fff;font-size:1.3rem;opacity:0;transition:.4s;text-shadow:0 2px 8px rgba(0,0,0,.5)}.grid figure{position:relative}.grid figure:hover::after{opacity:1;transform:scale(1.2)}
+.ig iframe,.reelbox iframe{border-radius:16px}
+.reelbox{position:relative}.reelbox::before{content:"";position:absolute;inset:-6px 6px 6px -6px;border-radius:20px;border:1px solid var(--gold);opacity:.6}.reelbox iframe{position:relative}
+form{padding:clamp(20px,4vw,34px);border-radius:22px;background:rgba(255,255,255,.65);backdrop-filter:blur(10px);border:1px solid rgba(184,128,58,.25);box-shadow:0 24px 60px rgba(120,80,30,.12)}
+input,textarea{border-radius:12px;transition:border-color .3s,box-shadow .3s}input:focus,textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 4px rgba(184,128,58,.15)}
+form .btn{background:linear-gradient(135deg,#b8803a,#d9a85a);color:#fff;border:0;border-radius:999px;padding:1rem 2.6rem;box-shadow:0 10px 24px rgba(184,128,58,.35)}form .btn:hover{transform:translateY(-2px);background:linear-gradient(135deg,#a8702f,#c99345)}
+.card{border-radius:16px;border-top:0;border-left:3px solid var(--gold);transition:transform .35s,box-shadow .35s}.card:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 18px 40px rgba(80,50,20,.16)}
+footer{background:var(--deep);color:#cdb89c;border-top:0;padding:56px 20px 64px;line-height:1.9}footer a{color:var(--gold2)}
+.sp{position:fixed;pointer-events:none;z-index:70;color:var(--gold2);font-size:12px;animation:spk .9s ease-out forwards}@keyframes spk{to{transform:translateY(24px) scale(.2) rotate(120deg);opacity:0}}
+@media(hover:none){.sp{display:none}}
+@media(max-width:760px){.hero::before{inset:10px}.stats>div{min-width:140px;padding:16px 18px}.quotes::before{font-size:14rem}}
+</style></head><body class="locked"><div id="bar"></div>
 <header class="hero"><img id="heroImg" alt="Naveen and Anagha"><div>
 <div class="eyebrow">Celebrating one year of marriage</div>
 <h1><span id="n1">Naveen</span> <em>&amp;</em> <span id="n2">Anagha</span></h1>
 <p class="serif" style="font-size:1.6rem;font-style:italic">Happy 1st Anniversary</p>
 <a class="btn" href="#wishes" id="openBtn">Open the wishes</a>
-<p class="from">A surprise from Akshay, Ajay &amp; Nikitha</p></div></header>
+<p class="from">A surprise from Team OCCAZORA<br>Akshay, Ajay &amp; Nikitha</p></div></header>
 
-<section class="center"><div class="one">1</div><h2>One year of forever</h2><div class="rule"></div>
+<section class="center"><div class="one">1</div><h2>One year of forever</h2><div class="rule"><i>✦</i></div>
 <p class="lead">It started as love and became a marriage. A year ago, two people who chose each other made it forever. Here's to the first year of many, from everyone who loves you both.</p>
 <div class="stats" id="stats"></div></section>
 
 <section><div class="split">
 <div class="ph"><img id="wedImg" alt="Naveen and Anagha on their wedding day"></div>
-<div><div class="eyebrow" style="color:var(--rose)">The day it became forever</div><div class="date">1 January 2026</div><div class="rule" style="margin-left:0"></div>
+<div><div class="eyebrow" style="color:var(--rose)">The day it became forever</div><div class="date">1 January 2026</div><div class="rule" style="margin-left:0;justify-content:flex-start"><i>✦</i></div>
 <p class="lead" style="margin:0">A love marriage, from "us" to "always". The flowers, the garlands, the lamps lit, and one big yes. We were there to see the day you two began your forever.</p></div></div></section>
 
-<section><div class="center"><h2>Our story, so far</h2><div class="rule"></div></div>
+<section><div class="center"><h2>Our story, so far</h2><div class="rule"><i>✦</i></div></div>
 <div class="story">
 <div><small>Before the vows</small><h3>Love found its time</h3><p>Two hearts that chose each other, and a shoot full of laughter before the big day.</p></div>
 <div><small>Save the date · Dubai</small><h3>Wings, skyline and a red tram</h3><p>Golden-hour frames against the Burj Khalifa, where the world got its first look at the date.</p></div>
@@ -95,18 +141,19 @@ body.entered>*:not(.hero):not(#mus):not(audio):not(script):not(footer){animation
 <div><small>Today</small><h3>One year, and still the best of friends</h3><p>Still the couple everyone wants to be around.</p></div>
 </div></section>
 
+<section class="marq" aria-hidden="true"><div id="mq"></div></section>
 <section class="quotes"><div><p id="q"></p><div class="dots" id="dots"></div></div></section>
 
-<section id="journey"><div class="center"><h2>Our journey in photos</h2><div class="rule"></div><p class="lead">From the first candid frames to the first anniversary, in the order it happened.</p></div></section>
-<section><div class="center"><h2>From Instagram</h2><div class="rule"></div><p class="lead" style="margin-bottom:2rem">Moments the photographers captured, straight from their posts. Swipe through the albums.</p></div><div class="ig" id="ig"></div></section>
+<section id="journey"><div class="center"><h2>Our journey in photos</h2><div class="rule"><i>✦</i></div><p class="lead">From the first candid frames to the first anniversary, in the order it happened.</p></div></section>
+<section><div class="center"><h2>From Instagram</h2><div class="rule"><i>✦</i></div><p class="lead" style="margin-bottom:2rem">Moments the photographers captured, straight from their posts. Swipe through the albums.</p></div><div class="ig" id="ig"></div></section>
 
-<section class="center" id="reelSec"><h2>A little surprise</h2><div class="rule"></div><p class="lead" style="margin-bottom:2rem">Made with love by Akshay, Ajay &amp; Nikitha, for the two of you.</p><div class="reelbox"><iframe id="reel" title="Anniversary reel" loading="lazy" allowfullscreen></iframe></div></section>
-<section id="wishes"><div class="center"><h2>Leave your wishes</h2><div class="rule"></div><p class="lead" style="margin-bottom:2.2rem">Write a message for Naveen &amp; Anagha. They'll read every one.</p></div>
+<section class="center" id="reelSec"><h2>A little surprise</h2><div class="rule"><i>✦</i></div><p class="lead" style="margin-bottom:2rem">Made with love by Team OCCAZORA: Akshay, Ajay &amp; Nikitha, for the two of you.</p><div class="reelbox"><iframe id="reel" title="Anniversary reel" loading="lazy" allowfullscreen></iframe></div></section>
+<section id="wishes"><div class="center"><h2>Leave your wishes</h2><div class="rule"><i>✦</i></div><p class="lead" style="margin-bottom:2.2rem">Write a message for Naveen &amp; Anagha. They'll read every one.</p></div>
 <form id="f"><input name="name" placeholder="Your name" required maxlength="60"><textarea name="message" rows="4" placeholder="Your anniversary wishes" required maxlength="600"></textarea><button class="btn" type="submit">Send with love</button><div id="msg" role="status"></div></form>
 <div class="wall" id="wall"></div></section>
 
 <audio id="song" loop preload="none"></audio><button id="mus" aria-label="Play music" hidden>♫</button>
-<footer>With love from Akshay, Ajay &amp; Nikitha<br><br>Crafted with 💖 by <a href="https://occazora.in">Occazora</a><br>Want to create your own custom wedding invitation? <a href="https://occazora.in">Check out OCCAZORA</a> for your personalised invitation.</footer>
+<footer>With love from Akshay, Ajay &amp; Nikitha<br>Team OCCAZORA<br><br>Crafted with 💖 by <a href="https://occazora.in">Occazora</a><br>Want to create your own custom wedding invitation? <a href="https://occazora.in">Check out OCCAZORA</a> for your personalised invitation.</footer>
 
 <div class="lb" id="lb"><button aria-label="Close">×</button><button class="nav p" aria-label="Previous">‹</button><img alt=""><button class="nav n" aria-label="Next">›</button></div>
 <script src="config.js"></script>
@@ -123,7 +170,7 @@ function gallery(id,items,section,secEl){const g=$(id);let n=0;items.forEach(it=
  im.onload=()=>{if(secEl)secEl.hidden=false;if(section)$(section).hidden=false};
  const idx=all.length;all.push({local,drive});f.appendChild(im);f.onclick=()=>open(idx);g.appendChild(f);io.observe(f)})}
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&(e.target.classList.add('in'),io.unobserve(e.target))),{threshold:.05});
-S.chapters.forEach((ch,ci)=>{const sec=document.createElement('div');sec.className='chap';sec.hidden=true;sec.innerHTML=`<small>${ch.when}</small><h3>${ch.title}</h3><div class="rule"></div><div class="grid" id="gc${ci}"></div>`;$('journey').after(sec);sec._i=ci});
+S.chapters.forEach((ch,ci)=>{const sec=document.createElement('div');sec.className='chap';sec.hidden=true;sec.innerHTML=`<small>${ch.when}</small><h3>${ch.title}</h3><div class="rule"><i>✦</i></div><div class="grid" id="gc${ci}"></div>`;$('journey').after(sec);sec._i=ci});
 {const secs=[...document.querySelectorAll('.chap')].sort((a,b)=>a._i-b._i);let prev=$('journey');secs.forEach(s=>{prev.after(s);prev=s});
  S.chapters.forEach((ch,ci)=>gallery('gc'+ci,ch.photos,null,secs[ci]))}
 let cur=0;const lb=$('lb'),lbi=lb.querySelector('img');
@@ -133,7 +180,7 @@ lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};addEventListener('key
 $('reel').src='https://www.instagram.com/'+S.reel+'/embed/';
 (function(){const a=$('song'),b=$('mus');if(S.song){a.src=S.song;a.onerror=()=>{b.hidden=true};a.addEventListener('canplay',()=>{b.hidden=false},{once:true});a.load()}
 const sync=()=>{b.classList.toggle('on',!a.paused)};b.onclick=()=>{a.paused?a.play().catch(()=>{}):a.pause()};a.onplay=a.onpause=sync;
-$('openBtn').addEventListener('click',e=>{e.preventDefault();if(a.paused&&!b.hidden)a.play().catch(()=>{});document.body.classList.remove('locked');document.body.classList.add('entered');const t=document.querySelector('.hero').nextElementSibling;requestAnimationFrame(()=>t.scrollIntoView({behavior:'smooth',block:'start'}))})})();
+$('openBtn').addEventListener('click',e=>{e.preventDefault();if(a.paused&&!b.hidden)a.play().catch(()=>{});const hero=document.querySelector('.hero');hero.classList.add('leaving');burst(e.clientX,e.clientY);setTimeout(()=>{document.body.classList.remove('locked');document.body.classList.add('entered');const t=hero.nextElementSibling;requestAnimationFrame(()=>{t.scrollIntoView({behavior:'smooth',block:'start'});revealScan()})},650)})})();
 S.instagram.forEach(p=>{const f=document.createElement('iframe');f.loading='lazy';f.src='https://www.instagram.com/'+p+'/embed/';f.title='Instagram post';f.allowTransparency=true;$('ig').appendChild(f)});
 // counters
 function stats(){const now=Date.now(),w=new Date(S.weddingDate+'T00:00:00+04:00'),a=new Date(S.anniversaryDate+'T00:00:00+04:00'),day=864e5;
@@ -152,4 +199,24 @@ $('f').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target),n=f
  if(S.sheetUrl){try{await fetch(S.sheetUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:n,message:m})})}catch(_){out.textContent='Could not send. Please try again.';return}}
  add(n,m,true);e.target.reset();out.textContent='Thank you! Your wish has been delivered 💛';
  for(let i=0;i<18;i++){const h=document.createElement('div');h.className='heart';h.textContent='💛';h.style.cssText=`left:${Math.random()*100}vw;font-size:${16+Math.random()*22}px;animation-duration:${3+Math.random()*3}s`;document.body.appendChild(h);setTimeout(()=>h.remove(),6500)}};
+
+// ===== Premium interactions =====
+function burst(x,y){for(let i=0;i<22;i++){const h=document.createElement('div');h.className='sp';h.textContent=['✦','♥','✧'][i%3];const a=Math.random()*6.28,d=40+Math.random()*90;h.style.cssText=`left:${x}px;top:${y}px;font-size:${10+Math.random()*14}px;color:${i%3==1?'#c46a5a':'#e9c27d'};transition:transform .9s ease-out,opacity .9s`;document.body.appendChild(h);requestAnimationFrame(()=>{h.style.transform=`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px)`});setTimeout(()=>h.remove(),950)}}
+const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+function revealScan(){document.querySelectorAll('section:not(.marq):not(.quotes) h2, .lead, .stats>div, .one, .split .ph, .split>div:last-child, .story>div, .reelbox, #f, .center .eyebrow, .chap small, .chap h3, .ig iframe, .card').forEach((el,i)=>{if(el.dataset.rv)return;el.dataset.rv=1;el.classList.add('rv');if(el.matches('.split .ph'))el.classList.add('l');if(el.matches('.split>div:last-child'))el.classList.add('r');el.style.transitionDelay=(i%4)*90+'ms';rvIO.observe(el)})}
+revealScan();new MutationObserver(revealScan).observe(document.body,{childList:true,subtree:true});
+// marquee
+{const t=`<span>${S.groom}</span><b>♥</b><span>${S.bride}</span><b>✦</b><span>1 · 1 · 2026</span><b>♥</b><span>Happy 1st Anniversary</span><b>✦</b>`;$('mq').innerHTML=t.repeat(8)}
+// scroll: progress bar, parallax, timeline
+const bar=$('bar'),story=document.querySelector('.story'),ph=document.querySelector('.split .ph');
+function onScroll(){const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${h>0&&!document.body.classList.contains('locked')?scrollY/h:0})`;
+ if(story){const r=story.getBoundingClientRect();story.style.setProperty('--p',Math.min(1,Math.max(0,(innerHeight*.7-r.top)/r.height)).toFixed(3))}
+ if(ph){const r=ph.getBoundingClientRect();ph.querySelector('img').style.setProperty('--py',((r.top+r.height/2-innerHeight/2)*-.06).toFixed(1)+'px')}}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+// sparkle trail (mouse only)
+if(matchMedia('(hover:hover)').matches){let last=0;addEventListener('pointermove',e=>{const n=performance.now();if(n-last<55)return;last=n;const d=document.createElement('div');d.className='sp';d.textContent='✦';d.style.left=e.clientX+(Math.random()*10-5)+'px';d.style.top=e.clientY+(Math.random()*10-5)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),900)})}
+// count-up for days married
+{const fn=()=>{const b=document.querySelector('#stats b');if(b&&!b.dataset.c){b.dataset.c=1;const n=parseInt(b.textContent);if(!isNaN(n)&&n>0){let st=null;const step=t=>{st=st||t;const k=Math.min(1,(t-st)/1800);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting){io2.disconnect();requestAnimationFrame(step)}});io2.observe(b)}}};new MutationObserver(fn).observe($('stats'),{childList:true});fn()}
+// heart burst on wish button
+$('f').addEventListener('submit',()=>{const r=$('f').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)});
 </script></body></html>
