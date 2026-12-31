@@ -7,7 +7,7 @@ window.SITE = {
   sheetUrl: "",                    // paste Google Apps Script Web App URL here (see apps-script.gs)
   // Photos: local file in /assets first; if missing, falls back to Google Drive (save-the-date shoot) or is hidden.
   hero: { local: "prewed-02.jpg" },
-  reel: "reel/DTj4EsmE-G-",           // featured Instagram reel
+  reels: ["reel/DTj4EsmE-G-","reel/DSh0qaPCdYd"],   // the two Instagram reels
   song: "song.mp3",                  // romantic Malayalam song file (add song.mp3 to the repo; hidden if missing)
   wedding: { local: "wedding-01.jpg" },
   // Photos in time order, oldest to newest. A photo is a file in /assets or a Google Drive file ID.
@@ -19,9 +19,7 @@ window.SITE = {
     { when: "2026", title: "Married life", photos: ["candid-02.jpg","candid-03.jpg"] }
   ],
   // Instagram posts shown as official embeds (public posts only)
-  instagram: [
-    "p/DS43I7EE0Uc","p/DS43iP3k3Tg","p/DS427wlE0ia","p/DS0PwH0kxcO","p/DSu111TCawH","reel/DSh0qaPCdYd"
-  ],
+  
   quotes: [
     "Out of all the people in the world, my heart chose you, and it would choose you again.",
     "Home is not a place. It is the person who feels like peace.",

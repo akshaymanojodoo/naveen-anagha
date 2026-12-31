@@ -144,6 +144,7 @@ body.hasglow #glow{opacity:1}
 .cdg b.fl{animation:flip .5s ease}@keyframes flip{0%{transform:rotateX(90deg);opacity:0}100%{transform:none;opacity:1}}
 .cd:first-child .cdg>div{background:linear-gradient(160deg,#fff,#fbeede);border-color:rgba(196,106,90,.4)}
 @media(max-width:420px){.cdg span{letter-spacing:.1em;font-size:.56rem}.stats>div.cd{min-width:0;width:100%;padding:16px 12px}}
+.reels{display:grid;grid-template-columns:repeat(2,minmax(0,420px));gap:clamp(18px,4vw,40px);justify-content:center}@media(max-width:760px){.reels{grid-template-columns:minmax(0,420px)}}
 </style></head><body class="locked"><div id="bar"></div><div id="glow"></div>
 <header class="hero"><img id="heroImg" alt="Naveen and Anagha"><div>
 <div class="eyebrow">Celebrating one year of marriage</div>
@@ -174,9 +175,9 @@ body.hasglow #glow{opacity:1}
 <section class="quotes"><div><p id="q"></p><div class="dots" id="dots"></div></div></section>
 
 <section id="journey"><div class="center"><h2>Our journey in photos</h2><div class="rule"><i>✦</i></div><p class="lead">From the first candid frames to the first anniversary, in the order it happened.</p></div></section>
-<section><div class="center"><h2>From Instagram</h2><div class="rule"><i>✦</i></div><p class="lead" style="margin-bottom:2rem">Moments the photographers captured, straight from their posts. Swipe through the albums.</p></div><div class="ig" id="ig"></div></section>
 
-<section class="center" id="reelSec"><h2>A little surprise</h2><div class="rule"><i>✦</i></div><p class="lead" style="margin-bottom:2rem">Made with love by Team OCCAZORA: Akshay, Ajay &amp; Nikitha. Friends since 2021, and always cheering for you two.</p><div class="reelbox"><iframe id="reel" title="Anniversary reel" loading="lazy" allowfullscreen></iframe></div></section>
+
+<section class="center" id="reelSec"><h2>A little surprise</h2><div class="rule"><i>✦</i></div><p class="lead" style="margin-bottom:2rem">Made with love by Team OCCAZORA: Akshay, Ajay &amp; Nikitha. Friends since 2021, and always cheering for you two.</p><div class="reels" id="reels"></div></section>
 <section id="wishes" hidden><div class="center"><h2>Leave your wishes</h2><div class="rule"><i>✦</i></div><p class="lead" style="margin-bottom:2.2rem">Write a message for Naveen &amp; Anagha. They'll read every one.</p></div>
 <form id="f"><input name="name" placeholder="Your name" required maxlength="60"><textarea name="message" rows="4" placeholder="Your anniversary wishes" required maxlength="600"></textarea><button class="btn" type="submit">Send with love</button><div id="msg" role="status"></div></form>
 <div class="wall" id="wall"></div></section>
@@ -206,11 +207,10 @@ let cur=0;const lb=$('lb'),lbi=lb.querySelector('img');
 function open(i){cur=(i+all.length)%all.length;const a=all[cur];lbi.onerror=null;lbi.src=a.local||drv(a.drive,1800);lbi.onerror=()=>{if(a.drive)lbi.src=drv(a.drive,1800)};lb.classList.add('on')}
 lb.querySelector('button').onclick=()=>lb.classList.remove('on');lb.querySelector('.p').onclick=e=>{e.stopPropagation();open(cur-1)};lb.querySelector('.n').onclick=e=>{e.stopPropagation();open(cur+1)};
 lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')open(cur-1);if(e.key==='ArrowRight')open(cur+1)});
-$('reel').src='https://www.instagram.com/'+S.reel+'/embed/';
+S.reels.forEach(r=>{const w=document.createElement('div');w.className='reelbox';const f=document.createElement('iframe');f.title='Instagram reel';f.loading='lazy';f.allowFullscreen=true;f.src='https://www.instagram.com/'+r+'/embed/';w.appendChild(f);$('reels').appendChild(w)});
 (function(){const a=$('song'),b=$('mus');if(S.song){a.src=S.song;a.onerror=()=>{b.hidden=true};a.addEventListener('canplay',()=>{b.hidden=false},{once:true});a.load()}
 const sync=()=>{b.classList.toggle('on',!a.paused)};b.onclick=()=>{a.paused?a.play().catch(()=>{}):a.pause()};a.onplay=a.onpause=sync;
 $('openBtn').addEventListener('click',e=>{e.preventDefault();if(a.paused&&!b.hidden)a.play().catch(()=>{});const hero=document.querySelector('.hero');hero.classList.add('leaving');burst(e.clientX,e.clientY);setTimeout(()=>{document.body.classList.remove('locked');document.body.classList.add('entered');const t=hero.nextElementSibling;requestAnimationFrame(()=>{t.scrollIntoView({behavior:'smooth',block:'start'});revealScan()})},650)})})();
-S.instagram.forEach(p=>{const f=document.createElement('iframe');f.loading='lazy';f.src='https://www.instagram.com/'+p+'/embed/';f.title='Instagram post';f.allowTransparency=true;$('ig').appendChild(f)});
 // counters
 const cdBox=(id,t)=>`<div class="cd"><p class="cdt" id="${id}t">${t}</p><div class="cdg">${['Days','Hours','Minutes','Seconds'].map((l,k)=>`<div><b id="${id}${k}">00</b><span>${l}</span></div>`).join('')}</div></div>`;
 $('stats').innerHTML=cdBox('cdA','')+cdBox('cdB','');
