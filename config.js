@@ -6,7 +6,9 @@ window.SITE = {
   anniversaryDate: "2027-01-01",   // 1st anniversary
   sheetUrl: "",                    // paste Google Apps Script Web App URL here (see apps-script.gs)
   // Photos: local file in /assets first; if missing, falls back to Google Drive (save-the-date shoot) or is hidden.
-  hero: { local: "save-01.jpg", drive: "1ITcobdvVZTUHgC9dMzQ1pnt7fgiF1hRO" },
+  hero: { local: "prewed-02.jpg" },
+  reel: "reel/DTj4EsmE-G-",           // featured Instagram reel
+  song: "song.mp3",                  // romantic Malayalam song file (add song.mp3 to the repo; hidden if missing)
   wedding: { local: "wedding-01.jpg" },
   // Photos in time order, oldest to newest. A photo is a file in /assets or a Google Drive file ID.
   chapters: [

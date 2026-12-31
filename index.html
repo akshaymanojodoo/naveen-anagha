@@ -60,12 +60,17 @@ footer{text-align:center;padding:40px 20px 50px;font-size:.9rem;color:var(--soft
 .heart{position:fixed;bottom:-30px;pointer-events:none;z-index:5;animation:float linear forwards}
 @keyframes float{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hero .from{margin:1.4rem 0 0;font-size:.85rem;letter-spacing:.08em;color:#f0e2cc;opacity:.9}
+.reelbox{max-width:420px;margin:0 auto;padding:0 12px}.reelbox iframe{width:100%;height:min(760px,150vw);border:0;border-radius:14px;background:#fff;box-shadow:0 10px 40px rgba(60,30,10,.18)}
+#mus{position:fixed;right:16px;bottom:16px;z-index:50;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:rgba(30,18,10,.85);color:#f0c98a;font-size:1.4rem;cursor:pointer}#mus.on{animation:pulse 1.6s infinite}#mus[hidden]{display:none}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(240,201,138,.2)}}
 </style></head><body>
 <header class="hero"><img id="heroImg" alt="Naveen and Anagha"><div>
 <div class="eyebrow">Celebrating one year of marriage</div>
 <h1><span id="n1">Naveen</span> <em>&amp;</em> <span id="n2">Anagha</span></h1>
 <p class="serif" style="font-size:1.6rem;font-style:italic">Happy 1st Anniversary</p>
-<a class="btn" href="#wishes">Send your wishes</a></div></header>
+<a class="btn" href="#wishes" id="openBtn">Open the wishes</a>
+<p class="from">A surprise from Akshay, Ajay &amp; Nikitha</p></div></header>
 
 <section class="center"><div class="one">1</div><h2>One year of forever</h2><div class="rule"></div>
 <p class="lead">It started as love and became a marriage. A year ago, two people who chose each other made it forever. Here's to the first year of many, from everyone who loves you both.</p>
@@ -89,11 +94,13 @@ footer{text-align:center;padding:40px 20px 50px;font-size:.9rem;color:var(--soft
 <section id="journey"><div class="center"><h2>Our journey in photos</h2><div class="rule"></div><p class="lead">From the first candid frames to the first anniversary, in the order it happened.</p></div></section>
 <section><div class="center"><h2>From Instagram</h2><div class="rule"></div><p class="lead" style="margin-bottom:2rem">Moments the photographers captured, straight from their posts. Swipe through the albums.</p></div><div class="ig" id="ig"></div></section>
 
+<section class="center" id="reelSec"><h2>A little surprise</h2><div class="rule"></div><p class="lead" style="margin-bottom:2rem">Made with love by Akshay, Ajay &amp; Nikitha, for the two of you.</p><div class="reelbox"><iframe id="reel" title="Anniversary reel" loading="lazy" allowfullscreen></iframe></div></section>
 <section id="wishes"><div class="center"><h2>Leave your wishes</h2><div class="rule"></div><p class="lead" style="margin-bottom:2.2rem">Write a message for Naveen &amp; Anagha. They'll read every one.</p></div>
 <form id="f"><input name="name" placeholder="Your name" required maxlength="60"><textarea name="message" rows="4" placeholder="Your anniversary wishes" required maxlength="600"></textarea><button class="btn" type="submit">Send with love</button><div id="msg" role="status"></div></form>
 <div class="wall" id="wall"></div></section>
 
-<footer>Crafted with 💖 by <a href="https://occazora.in">Occazora</a><br>Want to create your own custom wedding invitation? <a href="https://occazora.in">Check out OCCAZORA</a> for your personalised invitation.</footer>
+<audio id="song" loop preload="none"></audio><button id="mus" aria-label="Play music" hidden>♫</button>
+<footer>With love from Akshay, Ajay &amp; Nikitha<br><br>Crafted with 💖 by <a href="https://occazora.in">Occazora</a><br>Want to create your own custom wedding invitation? <a href="https://occazora.in">Check out OCCAZORA</a> for your personalised invitation.</footer>
 
 <div class="lb" id="lb"><button aria-label="Close">×</button><button class="nav p" aria-label="Previous">‹</button><img alt=""><button class="nav n" aria-label="Next">›</button></div>
 <script src="config.js"></script>
@@ -117,6 +124,10 @@ let cur=0;const lb=$('lb'),lbi=lb.querySelector('img');
 function open(i){cur=(i+all.length)%all.length;const a=all[cur];lbi.onerror=null;lbi.src=a.local||drv(a.drive,1800);lbi.onerror=()=>{if(a.drive)lbi.src=drv(a.drive,1800)};lb.classList.add('on')}
 lb.querySelector('button').onclick=()=>lb.classList.remove('on');lb.querySelector('.p').onclick=e=>{e.stopPropagation();open(cur-1)};lb.querySelector('.n').onclick=e=>{e.stopPropagation();open(cur+1)};
 lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')open(cur-1);if(e.key==='ArrowRight')open(cur+1)});
+$('reel').src='https://www.instagram.com/'+S.reel+'/embed/';
+(function(){const a=$('song'),b=$('mus');if(!S.song)return;a.src=S.song;a.onerror=()=>{b.hidden=true};a.addEventListener('canplay',()=>{b.hidden=false},{once:true});a.load();
+const sync=()=>{b.classList.toggle('on',!a.paused)};b.onclick=()=>{a.paused?a.play().catch(()=>{}):a.pause()};a.onplay=a.onpause=sync;
+$('openBtn').addEventListener('click',()=>{if(a.paused&&!b.hidden)a.play().catch(()=>{})})})();
 S.instagram.forEach(p=>{const f=document.createElement('iframe');f.loading='lazy';f.src='https://www.instagram.com/'+p+'/embed/';f.title='Instagram post';f.allowTransparency=true;$('ig').appendChild(f)});
 // counters
 function stats(){const now=Date.now(),w=new Date(S.weddingDate+'T00:00:00+04:00'),a=new Date(S.anniversaryDate+'T00:00:00+04:00'),day=864e5;
