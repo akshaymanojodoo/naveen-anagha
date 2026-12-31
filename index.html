@@ -134,6 +134,16 @@ body.hasglow #glow{opacity:1}
 .dots i{transition:.3s}.dots i:hover{transform:scale(1.7);background:var(--gold2)}
 #mus{transition:transform .25s,background .3s}#mus:hover{transform:scale(1.12);background:var(--gold);color:#fff}
 .heartpop{position:fixed;pointer-events:none;z-index:80;font-size:22px;transform:translate(-50%,-50%) scale(0);animation:hp .9s ease-out forwards}@keyframes hp{30%{transform:translate(-50%,-90%) scale(1.3)}to{transform:translate(-50%,-220%) scale(1);opacity:0}}
+
+.stats{flex-direction:column;align-items:center;gap:2.2rem}
+.cd{text-align:center}.cdt{font:italic 400 clamp(1.2rem,3vw,1.6rem) 'Cormorant Garamond',serif;color:var(--soft);margin-bottom:1rem}
+.cdg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,18px);max-width:560px;margin:auto}
+.cdg>div{padding:18px 6px 14px;border:1px solid rgba(184,128,58,.3);border-radius:16px;background:rgba(255,255,255,.6);backdrop-filter:blur(8px);box-shadow:0 12px 30px rgba(120,80,30,.08);min-width:0}
+.cdg b{display:block;font:600 clamp(1.9rem,7vw,3rem)/1 'Cormorant Garamond',serif;color:var(--rose);font-variant-numeric:tabular-nums}
+.cdg span{display:block;margin-top:8px;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.cdg b.fl{animation:flip .5s ease}@keyframes flip{0%{transform:rotateX(90deg);opacity:0}100%{transform:none;opacity:1}}
+.cd:first-child .cdg>div{background:linear-gradient(160deg,#fff,#fbeede);border-color:rgba(196,106,90,.4)}
+@media(max-width:420px){.cdg span{letter-spacing:.1em;font-size:.56rem}.stats>div.cd{min-width:0;width:100%;padding:16px 12px}}
 </style></head><body class="locked"><div id="bar"></div><div id="glow"></div>
 <header class="hero"><img id="heroImg" alt="Naveen and Anagha"><div>
 <div class="eyebrow">Celebrating one year of marriage</div>
@@ -202,10 +212,15 @@ const sync=()=>{b.classList.toggle('on',!a.paused)};b.onclick=()=>{a.paused?a.pl
 $('openBtn').addEventListener('click',e=>{e.preventDefault();if(a.paused&&!b.hidden)a.play().catch(()=>{});const hero=document.querySelector('.hero');hero.classList.add('leaving');burst(e.clientX,e.clientY);setTimeout(()=>{document.body.classList.remove('locked');document.body.classList.add('entered');const t=hero.nextElementSibling;requestAnimationFrame(()=>{t.scrollIntoView({behavior:'smooth',block:'start'});revealScan()})},650)})})();
 S.instagram.forEach(p=>{const f=document.createElement('iframe');f.loading='lazy';f.src='https://www.instagram.com/'+p+'/embed/';f.title='Instagram post';f.allowTransparency=true;$('ig').appendChild(f)});
 // counters
-function stats(){const now=Date.now(),w=new Date(S.weddingDate+'T00:00:00+04:00'),a=new Date(S.anniversaryDate+'T00:00:00+04:00'),day=864e5;
- const together=Math.max(0,Math.floor((Math.min(now,a)-w)/day));let h=`<div><b>${together}</b><span>days married</span></div>`;
- if(now<a){const l=a-now,d=Math.floor(l/day),hr=Math.floor(l%day/36e5),m=Math.floor(l%36e5/6e4);h+=`<div><b>${d}d ${hr}h ${m}m</b><span>until the 1st anniversary</span></div>`}else h+=`<div><b>1 year</b><span>and counting 💛</span></div>`;
- $('stats').innerHTML=h}stats();setInterval(stats,30000);
+const cdBox=(id,t)=>`<div class="cd"><p class="cdt" id="${id}t">${t}</p><div class="cdg">${['Days','Hours','Minutes','Seconds'].map((l,k)=>`<div><b id="${id}${k}">00</b><span>${l}</span></div>`).join('')}</div></div>`;
+$('stats').innerHTML=cdBox('cdA','')+cdBox('cdB','');
+const day=864e5,pad=n=>String(n).length<2?'0'+n:String(n);
+function setCd(id,ms){const v=[Math.floor(ms/day),Math.floor(ms%day/36e5),Math.floor(ms%36e5/6e4),Math.floor(ms%6e4/1e3)];v.forEach((n,k)=>{const b=$(id+k),t=k?pad(n):String(n);if(b.textContent!==t){b.textContent=t;if(k===3){b.classList.remove('fl');void b.offsetWidth;b.classList.add('fl')}}})}
+let fired=false;
+function stats(){const now=Date.now(),w=new Date(S.weddingDate+'T00:00:00+04:00'),a=new Date(S.anniversaryDate+'T00:00:00+04:00');
+ if(now<a){$('cdAt').textContent='Counting down to our 1st anniversary';setCd('cdA',a-now);$('cdBt').textContent='Married for';setCd('cdB',now-w)}
+ else{$('cdAt').textContent='Happy 1st Anniversary 💛 married for';setCd('cdA',now-w);$('cdBt').parentElement.style.display='none';if(!fired){fired=true;if(sessionStorage&&0){}}}}
+stats();setInterval(stats,1000);
 // quotes
 let qi=0;const dots=$('dots');S.quotes.forEach((_,i)=>{const d=document.createElement('i');d.onclick=()=>{qi=i;showQ()};dots.appendChild(d)});
 function showQ(){const p=$('q');p.style.opacity=0;setTimeout(()=>{p.textContent='“'+S.quotes[qi]+'”';p.style.opacity=1;[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===qi))},350)}
@@ -234,14 +249,12 @@ function onScroll(){const h=document.documentElement.scrollHeight-innerHeight;ba
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 // sparkle trail (mouse only)
 if(matchMedia('(hover:hover)').matches){let last=0;addEventListener('pointermove',e=>{const n=performance.now();if(n-last<55)return;last=n;const d=document.createElement('div');d.className='sp';d.textContent='✦';d.style.left=e.clientX+(Math.random()*10-5)+'px';d.style.top=e.clientY+(Math.random()*10-5)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),900)})}
-// count-up for days married
-{const fn=()=>{const b=document.querySelector('#stats b');if(b&&!b.dataset.c){b.dataset.c=1;const n=parseInt(b.textContent);if(!isNaN(n)&&n>0){let st=null;const step=t=>{st=st||t;const k=Math.min(1,(t-st)/1800);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting){io2.disconnect();requestAnimationFrame(step)}});io2.observe(b)}}};new MutationObserver(fn).observe($('stats'),{childList:true});fn()}
 // heart burst on wish button
 $('f').addEventListener('submit',()=>{const r=$('f').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)});
 
 // ===== Hover & touch effects =====
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
-const TL='.stats>div,.split .ph,.grid figure,.card,.reelbox iframe';
+const TL='.cdg>div,.split .ph,.grid figure,.card,.reelbox iframe';
 function markTilt(){document.querySelectorAll(TL).forEach(el=>{if(el.dataset.tl)return;el.dataset.tl=1;el.classList.add('tlg');setTimeout(()=>el.classList.add('done'),1600)})}
 markTilt();new MutationObserver(markTilt).observe(document.body,{childList:true,subtree:true});
 function tiltAt(el,x,y,max){const r=el.getBoundingClientRect(),px=(x-r.left)/r.width,py=(y-r.top)/r.height;el.style.setProperty('--ry',((px-.5)*max*2).toFixed(2)+'deg');el.style.setProperty('--rx',((.5-py)*max*2).toFixed(2)+'deg');el.style.setProperty('--gx',(px*100)+'%');el.style.setProperty('--gy',(py*100)+'%');el.classList.add('tl')}
