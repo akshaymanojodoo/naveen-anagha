@@ -253,7 +253,7 @@ $('openBtn').addEventListener('click',e=>{e.preventDefault();if(a.paused&&!b.hid
 
 // letter + envelopes
 {const L=S.letter,from=S.from;if(L&&$('paper')){$('paper').innerHTML=`<p class="to">${L.to}</p>`+L.body.map(t=>`<p>${t}</p>`).join('')+`<p>${L.close}</p><p class="sig">${from}</p>`;
- $('envs').innerHTML=(S.notes||[]).map(n=>`<button class="env" type="button"><span class="flap"></span><span class="dot"></span><span class="lab"><small>Open when</small><b>${n.when}</b></span><span class="note"><span>${n.text}</span><em>${from}</em></span></button>`).join('');
+ $('envs').innerHTML=(S.notes||[]).map(n=>`<button class="env" type="button"><span class="flap"></span><span class="dot"></span><span class="lab"><small>Open when</small><b>${n.when}</b></span><span class="note"><span>${n.text}</span></span></button>`).join('');
  document.querySelectorAll('.env').forEach(e=>e.addEventListener('click',()=>e.classList.toggle('open')))}}
 // counters
 const cdBox=(id,t)=>`<div class="cd"><p class="cdt" id="${id}t">${t}</p><div class="cdg">${['Days','Hours','Minutes','Seconds'].map((l,k)=>`<div><b id="${id}${k}">00</b><span>${l}</span></div>`).join('')}</div></div>`;
