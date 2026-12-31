@@ -85,7 +85,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opac
 .hero .btn{position:relative;overflow:hidden;border-radius:999px;padding:1rem 2.6rem;border-color:rgba(240,201,138,.7);box-shadow:0 0 0 0 rgba(240,201,138,.5);animation:hin 1.2s 1.25s cubic-bezier(.2,.7,.2,1) forwards,glow 2.6s 2.6s infinite}
 .hero .btn::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:sweep 3.2s 2.4s infinite}
 @keyframes sweep{to{transform:translateX(120%)}}@keyframes glow{50%{box-shadow:0 0 0 14px rgba(240,201,138,0)}}
-.hero.leaving>div{transition:all .8s ease;opacity:0;transform:translateY(-30px) scale(.97)}.hero.leaving img{transition:transform 1s ease,filter 1s;transform:scale(1.18);filter:blur(3px) brightness(1.15)}
+.hero.leaving>div{transition:all .8s ease;opacity:0;transform:translateY(-30px) scale(.97)}.hero.leaving img{transition:transform 1s ease;transform:scale(1.08)}
 .hero::before{content:"";position:absolute;inset:14px;border:1px solid rgba(240,201,138,.35);z-index:2;pointer-events:none}
 .rv{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
 .rv.l{transform:translateX(-40px)}.rv.r{transform:translateX(40px)}.rv.l.in,.rv.r.in{transform:none}
@@ -211,7 +211,7 @@ lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};addEventListener('key
 S.reels.forEach(r=>{const w=document.createElement('div');w.className='reelbox';const f=document.createElement('iframe');f.title='Instagram reel';f.loading='lazy';f.allowFullscreen=true;f.src='https://www.instagram.com/'+r+'/embed/';w.appendChild(f);$('reels').appendChild(w)});
 (function(){const a=$('song'),b=$('mus');if(S.song){a.src=S.song;a.onerror=()=>{b.hidden=true};a.addEventListener('canplay',()=>{b.hidden=false},{once:true});a.load()}
 const sync=()=>{b.classList.toggle('on',!a.paused)};b.onclick=()=>{a.paused?a.play().catch(()=>{}):a.pause()};a.onplay=a.onpause=sync;
-$('openBtn').addEventListener('click',e=>{e.preventDefault();if(a.paused&&!b.hidden)a.play().catch(()=>{});const hero=document.querySelector('.hero');hero.classList.add('leaving');burst(e.clientX,e.clientY);setTimeout(()=>{document.body.classList.remove('locked');document.body.classList.add('entered');const t=hero.nextElementSibling;requestAnimationFrame(()=>{t.scrollIntoView({behavior:'smooth',block:'start'});revealScan()})},650)})})();
+$('openBtn').addEventListener('click',e=>{e.preventDefault();if(a.paused&&!b.hidden)a.play().catch(()=>{});const hero=document.querySelector('.hero');hero.classList.add('leaving');burst(e.clientX,e.clientY);setTimeout(()=>{document.body.classList.remove('locked');document.body.classList.add('entered');const t=hero.nextElementSibling;requestAnimationFrame(()=>{t.scrollIntoView({behavior:'smooth',block:'start'});revealScan()});setTimeout(()=>hero.classList.remove('leaving'),1600)},650)})})();
 // counters
 const cdBox=(id,t)=>`<div class="cd"><p class="cdt" id="${id}t">${t}</p><div class="cdg">${['Days','Hours','Minutes','Seconds'].map((l,k)=>`<div><b id="${id}${k}">00</b><span>${l}</span></div>`).join('')}</div></div>`;
 $('stats').innerHTML=cdBox('cdB','Together');
