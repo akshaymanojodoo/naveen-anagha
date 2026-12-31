@@ -211,7 +211,7 @@ h2 em{color:var(--gold)}
 <section class="center" id="letterSec"><div class="eyebrow" style="color:var(--rose)">A letter for you</div><h2>From our hearts <em>to yours</em></h2><div class="rule"><i>✦</i></div>
 <div class="paper" id="paper"></div></section>
 
-<section class="center" id="reelSec"><h2>A little surprise</h2><div class="rule"><i>✦</i></div><p class="lead" style="margin-bottom:2rem">Made with love by Team OCCAZORA: Akshay, Ajay &amp; Nikitha. Friends since 2021, and always cheering for you two.</p><div class="reels" id="reels"></div></section>
+<section class="center" id="reelSec"><div class="reels" id="reels"></div></section>
 
 <section class="center" id="ourWishes"><div class="eyebrow" style="color:var(--rose)">Just for you</div><h2>Our wishes <em>for you</em></h2><div class="rule"><i>✦</i></div>
 <p class="lead" style="margin-bottom:2.4rem">A few little notes, with love from Ajay, Akshay &amp; Nikitha. Tap an envelope to open it.</p>
@@ -240,7 +240,7 @@ function gallery(id,items,section,secEl){const g=$(id);let n=0;items.forEach(it=
  const idx=all.length;all.push({local,drive});f.appendChild(im);f.onclick=()=>open(idx);g.appendChild(f);io.observe(f)})}
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&(e.target.classList.add('in'),io.unobserve(e.target))),{threshold:.05});
 S.chapters.forEach((ch,ci)=>{const sec=document.createElement('div');sec.className='chap';sec.hidden=true;sec.innerHTML=`<small>${ch.when}</small><h3>${ch.title}</h3><div class="rule"><i>✦</i></div><div class="grid" id="gc${ci}"></div>`;$('journey').after(sec);sec._i=ci});
-{const secs=[...document.querySelectorAll('.chap')].sort((a,b)=>a._i-b._i);let prev=$('journey');secs.forEach(s=>{prev.after(s);prev=s});
+{const secs=[...document.querySelectorAll('.chap')].sort((a,b)=>a._i-b._i);let prev=$('journey');secs.forEach(s=>{prev.after(s);prev=s});prev.after($('reelSec'));
  S.chapters.forEach((ch,ci)=>gallery('gc'+ci,ch.photos,null,secs[ci]))}
 let cur=0;const lb=$('lb'),lbi=lb.querySelector('img');
 function open(i){cur=(i+all.length)%all.length;const a=all[cur];lbi.onerror=null;lbi.src=a.local||drv(a.drive,1800);lbi.onerror=()=>{if(a.drive)lbi.src=drv(a.drive,1800)};lb.classList.add('on')}
