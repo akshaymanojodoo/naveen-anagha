@@ -218,8 +218,8 @@ const day=864e5,pad=n=>String(n).length<2?'0'+n:String(n);
 function setCd(id,ms){const v=[Math.floor(ms/day),Math.floor(ms%day/36e5),Math.floor(ms%36e5/6e4),Math.floor(ms%6e4/1e3)];v.forEach((n,k)=>{const b=$(id+k),t=k?pad(n):String(n);if(b.textContent!==t){b.textContent=t;if(k===3){b.classList.remove('fl');void b.offsetWidth;b.classList.add('fl')}}})}
 let fired=false;
 function stats(){const now=Date.now(),w=new Date(S.weddingDate+'T00:00:00+04:00'),a=new Date(S.anniversaryDate+'T00:00:00+04:00');
- if(now<a){$('cdAt').textContent='Counting down to our 1st anniversary';setCd('cdA',a-now);$('cdBt').textContent='Married for';setCd('cdB',now-w)}
- else{$('cdAt').textContent='Happy 1st Anniversary 💛 married for';setCd('cdA',now-w);$('cdBt').parentElement.style.display='none';if(!fired){fired=true;if(sessionStorage&&0){}}}}
+ if(now<a){$('cdAt').textContent='Counting down to our 1st anniversary';setCd('cdA',a-now);$('cdBt').textContent='Together';setCd('cdB',now-w)}
+ else{$('cdAt').textContent='Happy 1st Anniversary 💛 Together';setCd('cdA',now-w);$('cdBt').parentElement.style.display='none';if(!fired){fired=true;if(sessionStorage&&0){}}}}
 stats();setInterval(stats,1000);
 // quotes
 let qi=0;const dots=$('dots');S.quotes.forEach((_,i)=>{const d=document.createElement('i');d.onclick=()=>{qi=i;showQ()};dots.appendChild(d)});
