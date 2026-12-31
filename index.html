@@ -146,6 +146,35 @@ body.hasglow #glow{opacity:1}
 @media(max-width:420px){.cdg span{letter-spacing:.1em;font-size:.56rem}.stats>div.cd{min-width:0;width:100%;padding:16px 12px}}
 .reels{display:grid;grid-template-columns:repeat(2,minmax(0,420px));gap:clamp(18px,4vw,40px);justify-content:center}@media(max-width:760px){.reels{grid-template-columns:minmax(0,420px)}}
 .cd:first-child .cdg>div{background:rgba(255,255,255,.6);border-color:rgba(184,128,58,.3)}
+
+/* story: artifact-style timeline */
+.story .yr{display:block;font:italic 400 clamp(2.4rem,8vw,3.8rem)/1 'Cormorant Garamond',serif;color:var(--gold)}
+.story small{display:block;margin-top:.25rem}
+.story>div::before{top:1.1rem!important}
+.friends{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:1.6rem 0 3.4rem}
+.pill{padding:.45rem 1.2rem;border:1px solid rgba(184,128,58,.4);border-radius:99px;font:italic 400 1.2rem 'Cormorant Garamond',serif;transition:.3s;background:rgba(255,255,255,.5)}
+.pill:hover{background:var(--gold);color:#fff;transform:translateY(-3px)}
+h2 em{color:var(--gold)}
+/* our wishes: letter + envelopes */
+.paper{position:relative;max-width:760px;margin:0 auto;text-align:left;background:#fffaf1;color:#2c1f24;padding:clamp(30px,6vw,64px);box-shadow:0 30px 70px rgba(80,50,20,.22);background-image:radial-gradient(rgba(120,90,50,.07) 1px,transparent 1px);background-size:5px 5px}
+.paper::before{content:"";position:absolute;inset:12px;border:1px solid rgba(184,128,58,.45);pointer-events:none}
+.paper p{font:400 clamp(1.15rem,2.4vw,1.4rem)/1.7 'Cormorant Garamond',serif;margin-bottom:1.1rem}
+.paper .to{font-style:italic;font-weight:600;font-size:1.6rem}
+.paper .sig{font:italic 600 clamp(1.8rem,5vw,2.6rem)/1.2 'Cormorant Garamond',serif;color:var(--gold);margin:.4rem 0 0}
+.envs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;max-width:1000px;margin:3rem auto 0}
+.env{position:relative;display:block;height:270px;border:1px solid rgba(184,128,58,.45);background:linear-gradient(160deg,#f6e4cf,#f3d3c8);cursor:pointer;color:var(--ink);padding:0;overflow:hidden;font-family:inherit;text-align:center;transition:box-shadow .4s,transform .4s;-webkit-tap-highlight-color:transparent}
+.env:hover{box-shadow:0 18px 40px rgba(80,50,20,.22)}
+.env .flap{position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(#ecc9b4,#e4b8a0);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s;z-index:3}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env .dot{position:absolute;left:50%;top:58%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff1c9,var(--gold));z-index:4;transition:opacity .4s;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.env.open .dot{opacity:0}
+.env .lab{position:absolute;left:0;right:0;bottom:22px;z-index:4;padding:0 16px;transition:opacity .4s}
+.env .lab small{display:block;letter-spacing:.3em;text-transform:uppercase;font-size:.62rem;color:var(--gold)}
+.env .lab b{display:block;font:italic 400 1.35rem/1.2 'Cormorant Garamond',serif}
+.env.open .lab{opacity:0}
+.env .note{position:absolute;inset:14px;background:#fffaf1;color:#2a1d22;padding:18px 16px;display:grid;place-items:center;align-content:center;gap:.6rem;font:italic 400 1.15rem/1.35 'Cormorant Garamond',serif;transform:translateY(105%);transition:transform .9s .25s cubic-bezier(.2,.7,.2,1);z-index:2}
+.env.open .note{transform:none}
+.env .note em{display:block;font-size:.95rem;color:var(--gold)}
 </style></head><body class="locked"><div id="bar"></div><div id="glow"></div>
 <header class="hero"><img id="heroImg" alt="Naveen and Anagha"><div>
 <div class="eyebrow">Celebrating one year of marriage</div>
@@ -163,13 +192,15 @@ body.hasglow #glow{opacity:1}
 <div><div class="eyebrow" style="color:var(--rose)">The day it became forever</div><div class="date">1 January 2026</div><div class="rule" style="margin-left:0;justify-content:flex-start"><i>✦</i></div>
 <p class="lead" style="margin:0">A love marriage, from "us" to "always". The flowers, the garlands, the lamps lit, and one big yes. We were there to see the day you two began your forever.</p></div></div></section>
 
-<section><div class="center"><h2>Our story, so far</h2><div class="rule"><i>✦</i></div></div>
+<section id="storySec"><div class="center"><div class="eyebrow" style="color:var(--rose)">Since 2021</div><h2>Three friends. <em>One story.</em></h2><div class="rule"><i>✦</i></div>
+<p class="lead">In 2021, Akshay, Ajay and Naveen started a friendship. In 2023 Nikitha joined the circle, and in 2025 Naveen and Anagha's love story began in Dubai. Our circle has been growing ever since.</p>
+<div class="friends"><span class="pill">Akshay</span><span class="pill">Ajay</span><span class="pill">Naveen</span><span class="pill">+ Nikitha</span><span class="pill">+ Anagha</span></div></div>
 <div class="story">
-<div><small>2021</small><h3>A friendship begins</h3><p>Naveen, Akshay and Ajay became friends in 2021, and the bond has only grown stronger since.</p></div>
-<div><small>Before the vows</small><h3>Love found its time</h3><p>Two hearts that chose each other, and a shoot full of laughter before the big day.</p></div>
-<div><small>Save the date · Dubai</small><h3>Wings, skyline and a red tram</h3><p>Golden-hour frames against the Burj Khalifa, where the world got its first look at the date.</p></div>
-<div><small>1 January 2026</small><h3>The wedding</h3><p>The day the promise became a home.</p></div>
-<div><small>Today</small><h3>One year, and still the best of friends</h3><p>Still the couple everyone wants to be around, and still our best friends.</p></div>
+<div><span class="yr">2021</span><small>Where it began</small><h3>Three friends, one beginning</h3><p>Akshay, Ajay and Naveen started their friendship journey. It began small, and through all the years since it only got stronger.</p></div>
+<div><span class="yr">2023</span><small>The circle grows</small><h3>Nikitha joins the friendship</h3><p>Nikitha became part of our friendship, and the circle felt even more like family from then on.</p></div>
+<div><span class="yr">2025</span><small>Onwards, from Dubai</small><h3>A love story begins</h3><p>Naveen and Anagha's love began in Dubai. By October and December there was a shoot full of laughter and golden-hour frames against the Burj Khalifa, where the world got its first look at the date.</p></div>
+<div><span class="yr">2026</span><small>1 January</small><h3>The love marriage</h3><p>The day their love became a marriage and the promise became a home, and we were there to see it.</p></div>
+<div><span class="yr">2027</span><small>1 January · Year one</small><h3>One year, and still the best of friends</h3><p>Still the couple everyone wants to be around.</p></div>
 </div></section>
 
 <section class="marq" aria-hidden="true"><div id="mq"></div></section>
@@ -179,6 +210,10 @@ body.hasglow #glow{opacity:1}
 
 
 <section class="center" id="reelSec"><h2>A little surprise</h2><div class="rule"><i>✦</i></div><p class="lead" style="margin-bottom:2rem">Made with love by Team OCCAZORA: Akshay, Ajay &amp; Nikitha. Friends since 2021, and always cheering for you two.</p><div class="reels" id="reels"></div></section>
+<section class="center" id="ourWishes"><div class="eyebrow" style="color:var(--rose)">Just for you</div><h2>Our wishes <em>for you</em></h2><div class="rule"><i>✦</i></div>
+<p class="lead" style="margin-bottom:2.4rem">A letter and a few little notes, from Akshay, Ajay &amp; Nikitha. Tap an envelope to open it.</p>
+<div class="paper" id="paper"></div>
+<div class="envs" id="envs"></div></section>
 <section id="wishes" hidden><div class="center"><h2>Leave your wishes</h2><div class="rule"><i>✦</i></div><p class="lead" style="margin-bottom:2.2rem">Write a message for Naveen &amp; Anagha. They'll read every one.</p></div>
 <form id="f"><input name="name" placeholder="Your name" required maxlength="60"><textarea name="message" rows="4" placeholder="Your anniversary wishes" required maxlength="600"></textarea><button class="btn" type="submit">Send with love</button><div id="msg" role="status"></div></form>
 <div class="wall" id="wall"></div></section>
@@ -212,6 +247,11 @@ S.reels.forEach(r=>{const w=document.createElement('div');w.className='reelbox';
 (function(){const a=$('song'),b=$('mus');if(S.song){a.src=S.song;a.onerror=()=>{b.hidden=true};a.addEventListener('canplay',()=>{b.hidden=false},{once:true});a.load()}
 const sync=()=>{b.classList.toggle('on',!a.paused)};b.onclick=()=>{a.paused?a.play().catch(()=>{}):a.pause()};a.onplay=a.onpause=sync;
 $('openBtn').addEventListener('click',e=>{e.preventDefault();if(a.paused&&!b.hidden)a.play().catch(()=>{});const hero=document.querySelector('.hero');hero.classList.add('leaving');burst(e.clientX,e.clientY);setTimeout(()=>{document.body.classList.remove('locked');document.body.classList.add('entered');const t=hero.nextElementSibling;requestAnimationFrame(()=>{t.scrollIntoView({behavior:'smooth',block:'start'});revealScan()});setTimeout(()=>hero.classList.remove('leaving'),1600)},650)})})();
+
+// letter + envelopes
+{const L=S.letter,from=S.from;if(L&&$('paper')){$('paper').innerHTML=`<p class="to">${L.to}</p>`+L.body.map(t=>`<p>${t}</p>`).join('')+`<p>${L.close}</p><p class="sig">${from}</p>`;
+ $('envs').innerHTML=(S.notes||[]).map(n=>`<button class="env" type="button"><span class="flap"></span><span class="dot"></span><span class="lab"><small>Open when</small><b>${n.when}</b></span><span class="note"><span>${n.text}</span><em>${from}</em></span></button>`).join('');
+ document.querySelectorAll('.env').forEach(e=>e.addEventListener('click',()=>e.classList.toggle('open')))}}
 // counters
 const cdBox=(id,t)=>`<div class="cd"><p class="cdt" id="${id}t">${t}</p><div class="cdg">${['Days','Hours','Minutes','Seconds'].map((l,k)=>`<div><b id="${id}${k}">00</b><span>${l}</span></div>`).join('')}</div></div>`;
 $('stats').innerHTML=cdBox('cdB','Together');
@@ -235,7 +275,7 @@ $('f').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target),n=f
 // ===== Premium interactions =====
 function burst(x,y){for(let i=0;i<22;i++){const h=document.createElement('div');h.className='sp';h.textContent=['✦','♥','✧'][i%3];const a=Math.random()*6.28,d=40+Math.random()*90;h.style.cssText=`left:${x}px;top:${y}px;font-size:${10+Math.random()*14}px;color:${i%3==1?'#c46a5a':'#e9c27d'};transition:transform .9s ease-out,opacity .9s`;document.body.appendChild(h);requestAnimationFrame(()=>{h.style.transform=`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px)`});setTimeout(()=>h.remove(),950)}}
 const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-function revealScan(){document.querySelectorAll('section:not(.marq):not(.quotes) h2, .lead, .stats>div, .one, .split .ph, .split>div:last-child, .story>div, .reelbox, #f, .center .eyebrow, .chap small, .chap h3, .ig iframe, .card').forEach((el,i)=>{if(el.dataset.rv)return;el.dataset.rv=1;el.classList.add('rv');if(el.matches('.split .ph'))el.classList.add('l');if(el.matches('.split>div:last-child'))el.classList.add('r');el.style.transitionDelay=(i%4)*90+'ms';rvIO.observe(el)})}
+function revealScan(){document.querySelectorAll('section:not(.marq):not(.quotes) h2, .lead, .stats>div, .one, .split .ph, .split>div:last-child, .story>div, .paper, .env, .reelbox, #f, .center .eyebrow, .chap small, .chap h3, .ig iframe, .card').forEach((el,i)=>{if(el.dataset.rv)return;el.dataset.rv=1;el.classList.add('rv');if(el.matches('.split .ph'))el.classList.add('l');if(el.matches('.split>div:last-child'))el.classList.add('r');el.style.transitionDelay=(i%4)*90+'ms';rvIO.observe(el)})}
 revealScan();new MutationObserver(revealScan).observe(document.body,{childList:true,subtree:true});
 // marquee
 {const t=`<span>${S.groom}</span><b>♥</b><span>${S.bride}</span><b>✦</b><span>1 · 1 · 2026</span><b>♥</b><span>Happy 1st Anniversary</span><b>✦</b>`;$('mq').innerHTML=t.repeat(8)}

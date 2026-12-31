@@ -20,6 +20,22 @@ window.SITE = {
   ],
   // Instagram posts shown as official embeds (public posts only)
   
+  from: "Akshay, Ajay & Nikitha",
+  letter: {
+    to: "Dear Naveen & Anagha,",
+    body: [
+      "In 2021 Akshay, Ajay and Naveen started a friendship, and somewhere along the way it turned into family. In 2023 Nikitha joined our circle, and it only got bigger. We never imagined where it would lead, and we are grateful for every step.",
+      "Your love story began in Dubai in 2025, and a year ago we watched two people who chose each other make it forever. It was one of the happiest days we have been part of.",
+      "Naveen, you found your person. Anagha, you found your home. The two of you make love look beautifully simple.",
+      "Thank you for letting us be part of your story. Here is to year two, year ten, and every anniversary after, and we promise to be there for every single one."
+    ],
+    close: "With all our love,"
+  },
+  notes: [
+    { when: "you need a smile", text: "Out of everyone in the world, you two found each other. Still the best plot twist." },
+    { when: "you are both tired", text: "Rest. Order your favourite food. Hold hands. The world can wait, you two come first." },
+    { when: "you reach your 10th anniversary", text: "We told you so. And yes, we are still bringing the cake. 🎂" }
+  ],
   quotes: [
     "Out of all the people in the world, my heart chose you, and it would choose you again.",
     "Home is not a place. It is the person who feels like peace.",
