@@ -65,9 +65,12 @@ footer{text-align:center;padding:40px 20px 50px;font-size:.9rem;color:var(--soft
 #mus{position:fixed;right:16px;bottom:16px;z-index:50;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:rgba(30,18,10,.85);color:#f0c98a;font-size:1.4rem;cursor:pointer}#mus.on{animation:pulse 1.6s infinite}#mus[hidden]{display:none}
 @keyframes pulse{50%{box-shadow:0 0 0 10px rgba(240,201,138,.2)}}
 html,body{overflow-x:hidden}
+body.locked{overflow:hidden;height:100svh}body.locked>*:not(.hero):not(#mus):not(audio):not(script){display:none!important}
+body.entered>*:not(.hero):not(#mus):not(audio):not(script):not(footer){animation:rise .9s ease both}@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero .btn{cursor:pointer}
 @media(max-width:480px){.hero .eyebrow{letter-spacing:.18em;font-size:.7rem}.hero h1{font-size:clamp(2.3rem,12vw,3rem)}}
 @media(min-width:900px){.hero img{object-position:center 32%}}
-</style></head><body>
+</style></head><body class="locked">
 <header class="hero"><img id="heroImg" alt="Naveen and Anagha"><div>
 <div class="eyebrow">Celebrating one year of marriage</div>
 <h1><span id="n1">Naveen</span> <em>&amp;</em> <span id="n2">Anagha</span></h1>
@@ -128,9 +131,9 @@ function open(i){cur=(i+all.length)%all.length;const a=all[cur];lbi.onerror=null
 lb.querySelector('button').onclick=()=>lb.classList.remove('on');lb.querySelector('.p').onclick=e=>{e.stopPropagation();open(cur-1)};lb.querySelector('.n').onclick=e=>{e.stopPropagation();open(cur+1)};
 lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')open(cur-1);if(e.key==='ArrowRight')open(cur+1)});
 $('reel').src='https://www.instagram.com/'+S.reel+'/embed/';
-(function(){const a=$('song'),b=$('mus');if(!S.song)return;a.src=S.song;a.onerror=()=>{b.hidden=true};a.addEventListener('canplay',()=>{b.hidden=false},{once:true});a.load();
+(function(){const a=$('song'),b=$('mus');if(S.song){a.src=S.song;a.onerror=()=>{b.hidden=true};a.addEventListener('canplay',()=>{b.hidden=false},{once:true});a.load()}
 const sync=()=>{b.classList.toggle('on',!a.paused)};b.onclick=()=>{a.paused?a.play().catch(()=>{}):a.pause()};a.onplay=a.onpause=sync;
-$('openBtn').addEventListener('click',()=>{if(a.paused&&!b.hidden)a.play().catch(()=>{})})})();
+$('openBtn').addEventListener('click',e=>{e.preventDefault();if(a.paused&&!b.hidden)a.play().catch(()=>{});document.body.classList.remove('locked');document.body.classList.add('entered');const t=document.querySelector('.hero').nextElementSibling;requestAnimationFrame(()=>t.scrollIntoView({behavior:'smooth',block:'start'}))})})();
 S.instagram.forEach(p=>{const f=document.createElement('iframe');f.loading='lazy';f.src='https://www.instagram.com/'+p+'/embed/';f.title='Instagram post';f.allowTransparency=true;$('ig').appendChild(f)});
 // counters
 function stats(){const now=Date.now(),w=new Date(S.weddingDate+'T00:00:00+04:00'),a=new Date(S.anniversaryDate+'T00:00:00+04:00'),day=864e5;
